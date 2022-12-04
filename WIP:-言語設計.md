@@ -8,7 +8,7 @@ let str = "hello, world";
 # 型明示
 let n: i32 = 10;
 let str: string = "hello, world";
-let id: fn(i32)->i32 = (x) => 
+let id: fn(i32): i32 = (x) => x;
 ```
 ## 関数定義
 ```
@@ -18,7 +18,7 @@ fn fib(0) = 0; # パターンマッチ
 fn fib(1) = 1;
 
 # 型明示
-fn id(x: i32):i32 = x
+fn id(x: i32): i32 = x
 
 # ジェネリクス
 fn add<T>(l: T, r: T) = l + r;
