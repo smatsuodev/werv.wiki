@@ -1,4 +1,13 @@
 # 基本構文
+## EBNF
+```
+stmt = letstmt ";"
+letstmt = "let" ident "=" expr
+expr = add
+add = mul ("+" mul | '-' mul)*
+mul = primary ("*" primary | '/' primary)*
+primary = ident | number | "(" expr ")"
+```
 ## 変数宣言
 ```
 # 型推論あり
