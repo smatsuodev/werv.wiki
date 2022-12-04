@@ -25,8 +25,8 @@ fn add<T>(l: T, r: T) = l + r;
 fn sub<T: Sub<T>>(l: T, r: T) = l - r; # 境界明示
 
 # ブロック式と組み合わせ
-fn ask_name(): string = {
-  print("Your name: ");
-  let name = get_line()
+fn hello(): string = {
+  print("hello");
+  return "hello";
 };
 ```
