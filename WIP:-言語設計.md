@@ -1,7 +1,7 @@
 # 基本構文
 ## EBNF
 ```
-stmt = (letstmt | fndefstmt) ";"
+stmt = (letstmt | fndefstmt | expr) ";"
 letstmt = "let" ident "=" expr
 fndefstmt = "fn" ident params  "=" expr
 params = "(" (ε | ident ("," ident)*) ")"
