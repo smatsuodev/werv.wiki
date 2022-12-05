@@ -8,7 +8,8 @@ params = "(" (ε | ident ("," ident)*) ")"
 expr = add
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
-primary = ident | number | "(" expr ")"
+primary = ident args? | number | "(" expr ")"
+args = "(" (ε | expr ("," expr)*) ")"
 ```
 ## 変数宣言
 ```
