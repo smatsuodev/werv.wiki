@@ -1,8 +1,10 @@
 # 基本構文
 ## EBNF
 ```
-stmt = letstmt ";"
+stmt = (letstmt | fndefstmt) ";"
 letstmt = "let" ident "=" expr
+fndefstmt = "fn" ident params  "=" expr
+params = "(" (ε | ident ("," ident)*) ")"
 expr = add
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
