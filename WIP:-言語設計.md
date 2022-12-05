@@ -1,11 +1,16 @@
 # 基本構文
 ## EBNF
 ```
-stmt = (letstmt | fndefstmt | expr) ";"
+program = stmt*
+stmt = stmtbody ";"
+stmtbody = letstmt | fndefstmt | returnstmt | expr
 letstmt = "let" ident "=" expr
 fndefstmt = "fn" ident params  "=" expr
 params = "(" (ε | ident ("," ident)*) ")"
-expr = add
+returnstmt = "return" expr
+expr = if | block | add
+if = "if" expr block ("else" if | block)?
+block = "{" stmt* expr? "}"
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
 primary = ident args? | number | "(" expr ")"
