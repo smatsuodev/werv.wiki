@@ -12,6 +12,7 @@ expr = if | block | add
 if = "if" expr block ("else" if | block)?
 block = "{" stmt* block_return? "}"
 block_return = expr
+mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
 primary = ident args? | number | "(" expr ")"
