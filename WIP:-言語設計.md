@@ -8,10 +8,11 @@ letstmt = "let" ident "=" expr
 fndefstmt = "fn" ident params  "=" expr
 params = "(" (ε | ident ("," ident)*) ")"
 returnstmt = "return" expr
-expr = if | block | add
+expr = if | block | bool | mod
 if = "if" expr block ("else" if | block)?
 block = "{" stmt* block_return? "}"
 block_return = expr
+bool = "true" | "false"
 mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
