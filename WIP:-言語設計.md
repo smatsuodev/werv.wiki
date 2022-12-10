@@ -18,7 +18,7 @@ bool_primary = "true" | "false" | primary
 mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
-unary = "-" unary | primary
+unary = "-"? primary
 primary = ident args? | number | "(" expr ")"
 args = "(" (ε | expr ("," expr)*) ")"
 ```
