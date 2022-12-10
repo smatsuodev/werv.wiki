@@ -12,10 +12,12 @@ expr = if | block | bool | mod
 if = "if" expr block ("else" if | block)?
 block = "{" stmt* block_return? "}"
 block_return = expr
-bool = "true" | "false"
+bool_unary = "!" bool_unary | bool
+bool = "true" | "false" | primary
 mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = primary ("*" primary | '/' primary)*
+unary = "-" unary | primary
 primary = ident args? | number | "(" expr ")"
 args = "(" (ε | expr ("," expr)*) ")"
 ```
