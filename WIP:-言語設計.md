@@ -8,13 +8,15 @@ letstmt = "let" ident "=" expr
 fndefstmt = "fn" ident params  "=" expr
 params = "(" (ε | ident ("," ident)*) ")"
 returnstmt = "return" expr
-expr = if | block | bool | mod
+expr = if | block | bool | equal
 if = "if" expr block ("else" if | block)?
 block = "{" stmt* block_return? "}"
 block_return = expr
 bool = bool_unary
 bool_unary = "!" bool_unary | bool_primary
 bool_primary = "true" | "false" | primary
+equal = relational ("==" relational | "!=" relational)?
+relational = mod ("<" mod | "<=" mod | ">=" mod | ">" mod)?
 mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = unary ("*" unary | '/' unary)*
