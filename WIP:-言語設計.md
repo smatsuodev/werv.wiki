@@ -24,6 +24,16 @@ unary = "-"? primary
 primary = ident args? | number | string | "(" expr ")"
 args = "(" (ε | expr ("," expr)*) ")"
 ```
+## ll(1)版
+```
+add = mul add_seq*
+add_seq = "+" mul | "-" mul
+primary = number
+number = [0-9]*
+```
+### EBNFに関するメモ
+- 繰り返し記号*は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は*を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
+
 ## 変数宣言
 ```
 # 型推論あり
