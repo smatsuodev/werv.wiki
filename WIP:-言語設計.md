@@ -21,7 +21,7 @@ mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = unary ("*" unary | '/' unary)*
 unary = "-"? primary
-primary = ident args? | number | "(" expr ")"
+primary = ident args? | number | string | "(" expr ")"
 args = "(" (ε | expr ("," expr)*) ")"
 ```
 ## 変数宣言
