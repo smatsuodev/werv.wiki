@@ -26,9 +26,13 @@ args = "(" (ε | expr ("," expr)*) ")"
 ```
 ## ll(1)版
 ```ebnf
+expr = add
 add = mul add_seq*
 add_seq = "+" mul | "-" mul
-primary = number
+mul = unary mul_seq*
+mul_seq = "*" unary | "/" unary
+unary = "-"? primary
+primary = number | "(" expr ")"
 number = [0-9]*
 ```
 ### EBNFに関するメモ
