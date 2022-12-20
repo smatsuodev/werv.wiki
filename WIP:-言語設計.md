@@ -32,8 +32,9 @@ add_seq = "+" mul | "-" mul
 mul = unary mul_seq*
 mul_seq = "*" unary | "/" unary
 unary = "-"? primary
-primary = number | "(" expr ")"
+primary = number | str | "(" expr ")"
 number = [0-9]*
+str = '"' [^"]
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
