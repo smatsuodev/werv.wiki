@@ -2,11 +2,11 @@
 ## EBNF
 ```ebnf
 program = stmt*
-stmt = let_stmt | return_stmt | while_stmt | expr_stmt | expr
+stmt = let_stmt | return_stmt | while_stmt | expr_stmt
 let_stmt = "let" ident ( "(" ( ident ( "," ident )* )? ")" )? "=" expr ";"
 return_stmt = "return" expr ";"
 while_stmt = "while" expr expr
-expr_stmt = expr ";"
+expr_stmt = expr ";"?
 expr = if_expr | block_expr | comp
 if_expr = "if" expr expr ( "else" expr )?
 block_expr = "{" stmt* "}"]
