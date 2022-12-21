@@ -26,15 +26,28 @@ args = "(" (ε | expr ("," expr)*) ")"
 ```
 ## ll(1)版
 ```ebnf
-expr = add
+program = stmt*
+expr = equal
+equal = relation equal_seq
+equal_seq = "==" relation | "!=" relation
+relation = add relation_seq
+relation_seq = "<" add | "<=" add | ">" add | ">=" add
 add = mul add_seq*
 add_seq = "+" mul | "-" mul
 mul = unary mul_seq*
 mul_seq = "*" unary | "/" unary
 unary = "-"? primary
-primary = number | str | "(" expr ")"
+primary = number | ident_expr | str | bool | "(" expr ")"
 number = [0-9]*
-str = '"' (char except double quote)* '"'
+ident_expr = ident assign_body?
+ident = ident_init ident_seq*
+assign_body = "=" expr
+ident_init = [A-z] | "_"
+ident_seq = ident_init | [0-9]
+str = '"' str_body* '"'
+str_body = (char except double quote and backslash) | str_escape
+str_escape = "\" .
+bool = "true" | "false"
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
