@@ -2,19 +2,19 @@
 ## EBNF
 ```ebnf
 program = stmt*
-stmt = let_stmt | return_stmt | while_stmt | expr_stmt
+stmt = let_stmt | return_stmt | while_stmt | expr_stmt | expr
 let_stmt = "let" ident ( "(" ( ident ( "," ident )* )? ")" )? "=" expr ";"
 return_stmt = "return" expr ";"
 while_stmt = "while" expr expr
 expr_stmt = expr ";"
 expr = if_expr | block_expr | comp
 if_expr = "if" expr expr ( "else" expr )?
-block_expr = "{" stmt* "}"
+block_expr = "{" stmt* "}"]
 comp = add ( "==" add | "!=" add | "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary | "%" unary )*
 unary = "-" unary | "!" unary | primary
-primary = integer | ident ( "(" ( expr ( "," expr )* )? ")" )? | str | bool | "(" expr ")"
+primary = integer | ident ( "=" expr | "(" ( expr ( "," expr )* )? ")" )? | str | bool | "(" expr ")"
 integer = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
 str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
