@@ -37,7 +37,7 @@ block_expr = "{" stmt* "}"
 comp = add ( "==" add | "!=" add | "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary | "%" unary )*
-unary = ( "-" | "!" )? primary
+unary = "-" unary | "!" unary | primary
 primary = integer | ident ( "(" ( expr ( "," expr )* )? ")" )? | str | bool | "(" expr ")"
 integer = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
