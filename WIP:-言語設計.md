@@ -41,8 +41,8 @@ relation = add ( "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary )*
 unary = "-"? primary
-primary = number | ident ( "=" expr | "(" expr ( "," expr )* ")" )? | str | bool | "(" expr ")"
-number = [0-9]*
+primary = integer | ident ( "=" expr | "(" expr ( "," expr )* ")" )? | str | bool | "(" expr ")"
+integer = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
 str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
 bool = "true" | "false"
