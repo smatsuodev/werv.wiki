@@ -27,12 +27,15 @@ args = "(" (ε | expr ("," expr)*) ")"
 ## ll(1)版
 ```ebnf
 program = stmt*
-stmt = let_stmt | expr_stmt
+stmt = let_stmt | return_stmt | expr_stmt
 let_stmt = "let" let_ident "=" expr ";"
 let_ident = ident ( "(" let_params ")" )?
 let_params = ident ( "," ident )*
+return_stmt = "return" expr ";"
 expr_stmt = expr ";"
-expr = equal
+expr = if_expr | block_expr | equal
+if_expr = "if" expr expr ( "else" expr )
+block_expr = "{" stmt* "}"
 equal = relation ( "==" relation | "!=" relation )
 relation = add ( "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
