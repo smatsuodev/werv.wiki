@@ -20,7 +20,7 @@ relational = mod ("<" mod | "<=" mod | ">=" mod | ">" mod)?
 mod = add ("%" add)*
 add = mul ("+" mul | '-' mul)*
 mul = unary ("*" unary | '/' unary)*
-unary = "-"? primary
+unary = ( "-" | "!" )? primary 
 primary = ident args? | number | string | "(" expr ")"
 args = "(" (ε | expr ("," expr)*) ")"
 ```
