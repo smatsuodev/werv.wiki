@@ -27,26 +27,21 @@ args = "(" (ε | expr ("," expr)*) ")"
 ## ll(1)版
 ```ebnf
 program = stmt*
+stmt = let_stmt | expr_stmt
+let_stmt = "let" let_ident "=" expr ";"
+let_ident = ident ( "(" let_params ")" )?
+let_params = ident ("," ident)*
+expr_stmt = expr ";"
 expr = equal
-equal = relation equal_seq
-equal_seq = "==" relation | "!=" relation
-relation = add relation_seq
-relation_seq = "<" add | "<=" add | ">" add | ">=" add
-add = mul add_seq*
-add_seq = "+" mul | "-" mul
-mul = unary mul_seq*
-mul_seq = "*" unary | "/" unary
+equal = relation ( "==" relation | "!=" relation )
+relation = add ( "<" add | "<=" add | ">" add | ">=" add )
+add = mul ( "+" mul | "-" mul )*
+mul = unary ( "*" unary | "/" unary )*
 unary = "-"? primary
-primary = number | ident_expr | str | bool | "(" expr ")"
+primary = number | ident ( "=" expr )? | str | bool | "(" expr ")"
 number = [0-9]*
-ident_expr = ident assign_body?
-ident = ident_init ident_seq*
-assign_body = "=" expr
-ident_init = [A-z] | "_"
-ident_seq = ident_init | [0-9]
-str = '"' str_body* '"'
-str_body = (char except double quote and backslash) | str_escape
-str_escape = "\" .
+ident = [A-z] | "_" ( [A-z0-9] | "_" )*
+str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
 bool = "true" | "false"
 ```
 ### EBNFに関するメモ
