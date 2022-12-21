@@ -30,7 +30,7 @@ program = stmt*
 stmt = let_stmt | expr_stmt
 let_stmt = "let" let_ident "=" expr ";"
 let_ident = ident ( "(" let_params ")" )?
-let_params = ident ("," ident)*
+let_params = ident ( "," ident )*
 expr_stmt = expr ";"
 expr = equal
 equal = relation ( "==" relation | "!=" relation )
@@ -38,9 +38,10 @@ relation = add ( "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary )*
 unary = "-"? primary
-primary = number | ident ( "=" expr )? | str | bool | "(" expr ")"
+primary = number | ident ( "=" expr | "(" fn_args ")" )? | str | bool | "(" expr ")"
 number = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
+fn_args = expr ( "," expr )*
 str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
 bool = "true" | "false"
 ```
