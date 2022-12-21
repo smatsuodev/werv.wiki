@@ -1,30 +1,5 @@
 # 基本構文
 ## EBNF
-```
-program = stmt*
-stmt = stmtbody ";"
-stmtbody = letstmt | fndefstmt | returnstmt | expr
-letstmt = "let" ident "=" expr
-fndefstmt = "fn" ident params  "=" expr
-params = "(" (ε | ident ("," ident)*) ")"
-returnstmt = "return" expr
-expr = if | block | bool | equal
-if = "if" expr block ("else" if | block)?
-block = "{" stmt* block_return? "}"
-block_return = expr
-bool = bool_unary
-bool_unary = "!" bool_unary | bool_primary
-bool_primary = "true" | "false" | primary
-equal = relational ("==" relational | "!=" relational)?
-relational = mod ("<" mod | "<=" mod | ">=" mod | ">" mod)?
-mod = add ("%" add)*
-add = mul ("+" mul | '-' mul)*
-mul = unary ("*" unary | '/' unary)*
-unary = "-"? primary 
-primary = ident args? | number | string | "(" expr ")"
-args = "(" (ε | expr ("," expr)*) ")"
-```
-## ll(1)版
 ```ebnf
 program = stmt*
 stmt = let_stmt | return_stmt | expr_stmt
