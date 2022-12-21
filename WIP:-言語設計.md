@@ -28,18 +28,15 @@ args = "(" (ε | expr ("," expr)*) ")"
 ```ebnf
 program = stmt*
 stmt = let_stmt | return_stmt | expr_stmt
-let_stmt = "let" let_ident "=" expr ";"
-let_ident = ident ( "(" let_params ")" )?
-let_params = ident ( "," ident )*
+let_stmt = "let" ident ( "(" ( ident ( "," ident )* )? ")" )? "=" expr ";"
 return_stmt = "return" expr ";"
 expr_stmt = expr ";"
-expr = if_expr | block_expr | equal
-if_expr = "if" expr expr ( "else" expr )
+expr = if_expr | block_expr | comp
+if_expr = "if" expr expr ( "else" expr )?
 block_expr = "{" stmt* "}"
-equal = relation ( "==" relation | "!=" relation )
-relation = add ( "<" add | "<=" add | ">" add | ">=" add )
+comp = add ( "==" add | "!=" add | "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
-mul = unary ( "*" unary | "/" unary )*
+mul = unary ( "*" unary | "/" unary | "%" unary )*
 unary = ( "-" | "!" )? primary
 primary = integer | ident ( "(" ( expr ( "," expr )* )? ")" )? | str | bool | "(" expr ")"
 integer = [0-9]*
