@@ -10,11 +10,13 @@ expr_stmt = expr ";"?
 expr = if_expr | block_expr | comp
 if_expr = "if" expr expr ( "else" expr )?
 block_expr = "{" stmt* "}"]
-comp = add ( "==" add | "!=" add | "<" add | "<=" add | ">" add | ">=" add )
+comp = assign ( "==" assign | "!=" assign | "<" assign | "<=" assign | ">" assign | ">=" assign )
+assign = add ( "=" expr )?
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary | "%" unary )*
-unary = "-" unary | "!" unary | primary
-primary = integer | ident ( "=" expr | "(" ( expr ( "," expr )* )? ")" )? | str | bool | array ( "[" expr "]")? | "(" expr ")"
+unary = "-" unary | "!" unary | index
+index = primary ( "[" expr "]" )*
+primary = integer | ident ( "(" ( expr ( "," expr )* )? ")" )? | str | bool | array | "(" expr ")"
 integer = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
 str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
