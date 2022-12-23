@@ -14,11 +14,12 @@ comp = add ( "==" add | "!=" add | "<" add | "<=" add | ">" add | ">=" add )
 add = mul ( "+" mul | "-" mul )*
 mul = unary ( "*" unary | "/" unary | "%" unary )*
 unary = "-" unary | "!" unary | primary
-primary = integer | ident ( "=" expr | "(" ( expr ( "," expr )* )? ")" )? | str | bool | "(" expr ")"
+primary = integer | ident ( "=" expr | "(" ( expr ( "," expr )* )? ")" )? | str | bool | array | "(" expr ")"
 integer = [0-9]*
 ident = [A-z] | "_" ( [A-z0-9] | "_" )*
 str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
 bool = "true" | "false"
+array = "[" ( expr ( "," expr )* )? "]"
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
