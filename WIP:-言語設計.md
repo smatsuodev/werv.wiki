@@ -1,27 +1,11 @@
 # 基本構文
 ## EBNF
 ```ebnf
-program = stmt*
-stmt = let_stmt | return_stmt | while_stmt | expr_stmt
-let_stmt = "let" ident ( "(" ( ident ( "," ident )* )? ")" )? "=" expr ";"
-return_stmt = "return" expr ";"
-while_stmt = "while" expr expr
-expr_stmt = expr ";"?
-expr = if_expr | block_expr | comp
-if_expr = "if" expr expr ( "else" expr )?
-block_expr = "{" stmt* "}"]
-comp = assign ( "==" assign | "!=" assign | "<" assign | "<=" assign | ">" assign | ">=" assign )
-assign = add ( "=" expr )?
-add = mul ( "+" mul | "-" mul )*
-mul = unary ( "*" unary | "/" unary | "%" unary )*
-unary = "-" unary | "!" unary | index
-index = primary ( "[" expr "]" )*
-primary = integer | ident ( "(" ( expr ( "," expr )* )? ")" )? | str | bool | array | "(" expr ")"
+expr = add
+add = mul ('+' mul | '-' mul)*
+mul = primary ('*' primary | '/' primary)*
+primary = integer
 integer = [0-9]*
-ident = [A-z] | "_" ( [A-z0-9] | "_" )*
-str = '"' ( (char except double quote and backslash) | "\" . ) '"' 
-bool = "true" | "false"
-array = "[" ( expr ( "," expr )* )? "]"
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
