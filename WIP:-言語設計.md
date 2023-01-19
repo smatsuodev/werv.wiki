@@ -1,6 +1,7 @@
 # 基本構文
 ## EBNF
 ```ebnf
+program = expr
 expr = add
 add = mul ('+' mul | '-' mul)*
 mul = primary ('*' primary | '/' primary)*
