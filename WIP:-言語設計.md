@@ -5,7 +5,7 @@ program = expr
 expr = add
 add = mul ('+' mul | '-' mul)*
 mul = primary ('*' primary | '/' primary)*
-primary = integer
+primary = integer | '(' expr ')'
 integer = [0-9]*
 ```
 ### EBNFに関するメモ
