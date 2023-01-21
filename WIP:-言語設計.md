@@ -3,11 +3,14 @@
 ```ebnf
 program = stmt*
 stmt = expr ';'?
-expr = add
+expr = let_expr | add
+let_expr = 'let' ident '=' expr
 add = mul ('+' mul | '-' mul)*
 mul = primary ('*' primary | '/' primary)*
-primary = integer | '(' expr ')'
+primary = '(' expr ')' | block_expr | integer | ident
+block_expr = '{' stmt* '}'
 integer = [0-9]*
+ident = ([a-zA-Z] | '_') ([a-zA-Z0-9] | '_')*
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
