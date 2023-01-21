@@ -3,10 +3,12 @@
 ```ebnf
 program = stmt*
 stmt = expr ';'?
-expr = let_expr | add
+expr = let_expr | assign
 let_expr = 'let' ident '=' expr
+assign = add ('=' add)?
 add = mul ('+' mul | '-' mul)*
-mul = primary ('*' primary | '/' primary)*
+mul = call ('*' primary | '/' call)*
+call = primary ('(' expr,* ')')?
 primary = '(' expr ')' | block_expr | integer | ident
 block_expr = '{' stmt* '}'
 integer = [0-9]*
