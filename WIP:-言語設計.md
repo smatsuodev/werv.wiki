@@ -3,16 +3,21 @@
 ```ebnf
 program = stmt*
 stmt = expr ';'?
-expr = let_expr | assign
-let_expr = 'let' ident '=' expr
-assign = add ('=' add)?
+expr = let_expr | if_expr | return_expr | assign
+let_expr = 'let' (ident | ident '(' ident,* ')') '=' expr
+if_expr = 'if' expr expr ('else' expr)?
+return_expr = 'return' expr
+assign = relation ('=' relation)?
+relation = add ('==' add | '!=' add | '<' add | '<=' add | '>' add | '>=' add)*
 add = mul ('+' mul | '-' mul)*
-mul = call ('*' primary | '/' call)*
-call = primary ('(' expr,* ')')?
-primary = '(' expr ')' | block_expr | integer | ident
+mul = call ('*' call | '/' call)*
+call = unary ('(' expr,* ')')?
+unary = '!' unary | '-' primary | primary
+primary = '(' expr ')' | block_expr | integer | ident | bool
 block_expr = '{' stmt* '}'
 integer = [0-9]*
 ident = ([a-zA-Z] | '_') ([a-zA-Z0-9] | '_')*
+bool = 'true' | 'false'
 ```
 ### EBNFに関するメモ
 - 繰り返し記号`*`は右再帰でも表現できるが、単純に実装すると再帰関数のネストが深くなってスタックオーバーフローの原因になる。そこで、基本は`*`を使ってループで実装し、どうしても再帰にしたい場合のみ右再帰を使用する
