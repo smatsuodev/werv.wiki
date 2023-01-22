@@ -10,11 +10,13 @@ return_expr = 'return' expr
 assign = relation ('=' relation)?
 relation = add ('==' add | '!=' add | '<' add | '<=' add | '>' add | '>=' add)*
 add = mul ('+' mul | '-' mul)*
-mul = call ('*' call | '/' call)*
+mul = index ('*' index | '/' index)*
+index = call ('[' expr ']')*
 call = unary ('(' expr,* ')')?
 unary = '!' unary | '-' primary | primary
-primary = '(' expr ')' | block_expr | integer | ident | bool
+primary = '(' expr ')' | block_expr | array | integer | ident | bool
 block_expr = '{' stmt* '}'
+array = '[' expr,* ']'
 integer = [0-9]*
 ident = ([a-zA-Z] | '_') ([a-zA-Z0-9] | '_')*
 bool = 'true' | 'false'
