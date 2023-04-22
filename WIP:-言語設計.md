@@ -10,10 +10,10 @@ return_expr = 'return' expr
 assign = relation ('=' relation)?
 relation = add ('==' add | '!=' add | '<' add | '<=' add | '>' add | '>=' add)*
 add = mul ('+' mul | '-' mul)*
-mul = index ('*' index | '/' index)*
-index = call ('[' expr ']')*
-call = unary ('(' expr,* ')')?
-unary = '!' unary | '-' primary | primary
+mul = unary ('*' unary | '/' unary )*
+unary = '!' unary | '-' index | index
+call = index ('(' expr,* ')')?
+index = primary ('[' expr ']')*
 primary = '(' expr ')' | block_expr | array | integer | ident | bool
 block_expr = '{' stmt* '}'
 array = '[' expr,* ']'
