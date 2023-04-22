@@ -11,7 +11,7 @@ assign = relation ('=' relation)?
 relation = add ('==' add | '!=' add | '<' add | '<=' add | '>' add | '>=' add)*
 add = mul ('+' mul | '-' mul)*
 mul = unary ('*' unary | '/' unary )*
-unary = '!' unary | '-' index | index
+unary = '!' unary | '*' unary | '&' unary | '-' index | index
 index = call ('[' expr ']')*
 call = primary ('(' expr,* ')')?
 primary = '(' expr ')' | block_expr | array | integer | ident | bool
